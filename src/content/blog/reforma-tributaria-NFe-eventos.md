@@ -1,6 +1,7 @@
 ---
 author: Papo Fiscal
 pubDatetime: 2026-10-01T08:01:00Z
+modDatetime: 2026-10-25T15:01:00Z
 title: Como os novos eventos da NF-e impactam a apuração assistida da reforma tributária
 slug: reforma-tributaria-nf-e-eventos
 featured: false
@@ -11,6 +12,8 @@ tags:
   - DF-e
   - NF-e
   - Eventos NF-e
+  - CT-e
+  - Eventos CT-e
 description: Visão prática dos novos eventos da NF-e na Reforma Tributária e como eles se relacionam com a Apuração Assistida do IBS e da CBS.
 ---
 
@@ -568,7 +571,101 @@ Quando um evento precisa ser desfeito, utiliza-se o **110001 — Cancelamento de
 
 ---
 
-## 8️⃣ O fluxo completo
+## 8️⃣ E os eventos do CT-e?
+
+Embora este artigo esteja focado na NF-e, a Reforma Tributária também criou eventos específicos para o CT-e.
+
+O CT-e registra a prestação de transporte. Os eventos, por sua vez, registram fatos posteriores à autorização do documento que podem ser relevantes para o pagamento, o crédito e a apuração do IBS e da CBS.
+
+|   Código   | Evento                                  | Autor              |
+| :--------: | --------------------------------------- | ------------------ |
+| **110300** | Vinculação Pagamento                    | Emitente do CT-e   |
+| **110301** | Cancelamento da Vinculação do Pagamento | Emitente do CT-e   |
+| **211110** | Apropriação de Crédito Presumido        | Tomador do serviço |
+
+---
+
+### 💳 110300 — Vinculação Pagamento
+
+Esse evento permite ao emitente vincular uma ou mais transações financeiras a um CT-e já autorizado.
+
+Ele será importante, por exemplo, quando o pagamento tiver sido iniciado antes ou depois da emissão do documento, como nos casos de boleto, Pix dinâmico ou TED.
+
+<div align="center">
+
+📄 **CT-e autorizado**  
+↓  
+💰 **Transação financeira**  
+↓  
+⚡ **110300 — Vinculação Pagamento**  
+↓  
+🔗 **CT-e e pagamento relacionados**  
+↓  
+📊 **Informação disponível para o tratamento tributário**
+
+</div>
+
+A relação entre documento fiscal e pagamento ganha relevância especialmente no contexto do _split payment_, pois contribui para a correta apuração dos débitos do fornecedor e dos créditos do adquirente.
+
+> O CT-e registra a prestação de transporte. O evento **110300** informa qual transação financeira está vinculada àquela prestação.
+
+---
+
+### ❌ 110301 — Cancelamento da Vinculação do Pagamento
+
+Nem toda vinculação é registrada corretamente na primeira tentativa.
+
+Se o emitente relacionar o CT-e a uma transação incorreta, poderá utilizar o evento **110301** para cancelar a vinculação anteriormente autorizada.
+
+<div align="center">
+
+⚡ **110300 autorizado**  
+↓  
+⚠️ **Erro na vinculação**  
+↓  
+❌ **110301 — Cancelamento da Vinculação do Pagamento**  
+↓  
+🔄 **Evento anterior anulado**
+
+</div>
+
+> ⚠️ **Não confundir:** esse evento não cancela o CT-e e nem o pagamento. Ele cancela apenas a vinculação entre o documento fiscal e a transação financeira.
+
+---
+
+### 🎯 211110 — Apropriação de Crédito Presumido no CT-e
+
+O evento **211110** também aparece no CT-e, mas com finalidade própria para o transporte.
+
+Ele deve ser gerado pelo tomador do serviço para apropriação de crédito presumido de IBS e CBS em prestações realizadas por Transportador Autônomo de Cargas (TAC), inclusive por Nota Fiscal Fácil ou por Provedor de Assinatura e Autorização (PAA), ou por transportador enquadrado como MEI.
+
+<div align="center">
+
+🚚 **Prestação de transporte por TAC ou MEI**  
+↓  
+💰 **Pagamento ao transportador**  
+↓  
+🎯 **Hipótese de crédito presumido**  
+↓  
+⚡ **211110 — Apropriação de Crédito Presumido**  
+↓  
+📊 **Informação utilizada na apuração do IBS e da CBS**
+
+</div>
+
+O evento informa elementos como a base de cálculo, o código do crédito presumido, o percentual e os valores de IBS e CBS.
+
+> ⚠️ Apesar de utilizar o mesmo código do evento da NF-e, o **211110** possui regras próprias no CT-e. Ele é restrito ao CT-e modelo 57 e às hipóteses previstas para TAC ou MEI.
+
+É importante separar:
+
+**direito ao crédito ≠ registro do evento ≠ processamento da apuração.**
+
+> 📅 O evento foi publicado na NT CT-e 2026.004, com implantação em produção prevista para **16/11/2026**.
+
+---
+
+## 9️⃣ O fluxo completo
 
 Todos esses eventos podem ser resumidos em uma única cadeia:
 
@@ -628,7 +725,7 @@ Informação incorporada
 
 ---
 
-## 9️⃣ Por que esses eventos são tão importantes?
+## 🔟 Por que esses eventos são tão importantes?
 
 <div class="border rounded-lg p-2">
 
@@ -666,7 +763,7 @@ Cada evento fica relacionado à operação e pode ser acompanhado em seu própri
 
 ## 💡 Em resumo
 
-**A NF-e deixa de ser apenas o registro da operação.**
+**A NF-e e o CT-e deixam de ser apenas o registro da operação ou da prestação de transporte.**
 
 Com a Reforma Tributária, eventos passam a registrar fatos e manifestações que podem ocorrer **depois da emissão do documento** e que são relevantes para a **Apuração Assistida do IBS e da CBS**.
 
@@ -678,6 +775,8 @@ Com a Reforma Tributária, eventos passam a registrar fatos e manifestações qu
 
 - **NT 2025.002-RTC — NF-e/NFC-e – Reforma Tributária do Consumo**
 - **Cartilha Orientativa – Volume 1 — Orientações sobre os efeitos dos documentos fiscais eletrônicos na Apuração Assistida gerada pelos Sistemas Operacionais do Comitê Gestor do IBS**
+- [**NT CT-e 2026.001 — Vinculação com a transação de pagamento na RTC**](https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=9qjN8INgSkA%3D)
+- [**NT CT-e 2026.004 — Reforma Tributária do Consumo**](https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=r9eZhnUIcAk%3D)
 
 _Este artigo considera a relação de eventos da NT 2025.002 em sua versão 1.51 e utiliza a Cartilha Orientativa – Volume 1 como referência para explicar os efeitos dos documentos fiscais e eventos na Apuração Assistida. Como a Cartilha foi publicada com base em versão anterior da NT, alterações posteriores devem ser sempre confrontadas com a documentação técnica vigente._
 
