@@ -1,6 +1,6 @@
 ---
 author: Papo Fiscal
-pubDatetime: 2026-11-29T08:40:00Z
+pubDatetime: 2026-12-18T07:58:00Z
 title: "Reforma Tributária: novo DANFE em produção em 1º de dezembro de 2026"
 slug: reforma-tributaria-novo-danfe
 featured: false
@@ -14,7 +14,7 @@ tags:
 description: "Veja o que muda no novo DANFE da NF-e com a Reforma Tributária: cClassTrib, IBS, CBS, IS, totais e QR Code."
 ---
 
-A Reforma Tributária do Consumo traz mudanças importantes para a apresentação das informações fiscais nos documentos eletrônicos. Com a **Nota Técnica 2026.010 v1.00**, o DANFE da NF-e (modelo 55) ganha um novo leiaute para apresentar os valores e as informações relacionados ao IBS, à CBS e ao Imposto Seletivo (IS).
+A Reforma Tributária do Consumo traz mudanças importantes para a apresentação das informações fiscais nos documentos eletrônicos. Com a **Nota Técnica 2026.010 v1.10**, o DANFE da NF-e (modelo 55) ganha um novo leiaute para apresentar os valores e as informações relacionados ao IBS, à CBS e ao Imposto Seletivo (IS).
 
 As alterações afetam principalmente a identificação do emitente, a discriminação dos tributos por item e os totais da operação. A implantação em produção está prevista para **1º de dezembro de 2026**.
 
@@ -143,7 +143,24 @@ O `cClassTrib` aparece junto à descrição do produto, sem necessidade de criar
 
 A inclusão do `cClassTrib` merece atenção nos sistemas emissores: a classificação tributária precisa estar coerente com o CST e com as características da operação, além de ser apresentada corretamente no DANFE.
 
-# 3. Totais da NF-e
+# 3. Produtos e serviços: evidenciar o preço comercial com IBS/CBS/IS
+
+Esse ponto foi acrescido pela versão 1.10 da nota técnica, publicada em 07/12/26, e sua implantação em produção deverá ser realizada até 01/2027. A alteração estabelece uma regra transitória para que os valores comerciais impressos no DANFE possam divergir dos valores fiscais existentes no XML, enquanto novos campos para o preço comercial final não sejam criados.
+
+Regras para impressão do valor comercial final no quadro “Dados dos Produtos/Serviços”:
+
+- `VLR UNIT` deve representar o preço comercial final anunciado ou pactuado, já considerando IBS, CBS e IS quando incidentes;
+- `VLR TOTAL` do item deve corresponder à quantidade comercializada multiplicada pelo preço unitário comercial, antes dos descontos e acréscimos (frete e despesas acessórias) destacados no item;
+
+O campo “VALOR TOTAL DOS PRODUTOS” deverá corresponder à soma dos valores totais comerciais dos itens apresentados no DANFE, antes dos acréscimos e descontos destacados. Os campos de frete, seguro, outras despesas e desconto deverão representar os respectivos somatórios comerciais.
+
+O campo “VALOR TOTAL DA NOTA” deverá representar o preço final efetivamente cobrado do adquirente, já considerados todos os componentes e os novos tributos incidentes, sem duplicidade. Qquando informado, o ´vNFTot´ deve ser conciliado com o valor total comercial impresso.
+
+> Os valores fiscais do XML, como vNF, vProd, vFrete, vDesc e vOutro, não devem ser alterados.
+
+Consta que o frete, seguro, desconto e outras despesas também podem divergir dos respectivos campos fiscais do XML, "_considerando os efeitos do IBS, da CBS e do IS, quando incidentes_". Mas esse ponto fica bem ambiguo, a princípio não gera uma alteração prática, pois esses acrescimos e deduções já são tratados separadamente. O trecho do texto que fala para considerar os efeitos do IBS/CBS/IS sobre esses valores, não descreve nenhuma regra de cálculo para, por exemplo, considerar a parcela do IBS/CBS/IS sobre estes componentes, logo entende-se que o IBS/CBS/IS total do item deva ser somado ao valor total do item.
+
+# 4. Totais da NF-e
 
 O quadro de totais também é ampliado para contemplar os novos tributos.
 
@@ -183,7 +200,7 @@ Assim, o documento passa a permitir a visualização dos valores totais dos novo
 
 <p class="mb-4 text-center text-xs italic">Exemplo ilustrativo de organização visual dos totais.</p>
 
-# 4. QR Code no novo DANFE
+# 5. QR Code no novo DANFE
 
 A NT 2026.010 também trata do uso do **QR Code no DANFE modelo 55**.
 
@@ -193,7 +210,7 @@ Essa especificação complementar deverá estabelecer as condições de preenchi
 
 Portanto, a NT 2026.010 antecipa essa ampliação, mas as regras específicas ainda dependem da publicação técnica complementar.
 
-# 5. O que muda na prática para os sistemas emissores?
+# 6. O que muda na prática para os sistemas emissores?
 
 As mudanças exigem atenção principalmente em três pontos:
 
@@ -203,7 +220,7 @@ As mudanças exigem atenção principalmente em três pontos:
 
 É importante destacar que a NT 2026.010 trata da **representação das informações no DANFE**, utilizando os dados definidos na documentação técnica do XML da NF-e. Portanto, a adaptação da impressão deve acompanhar a correta implementação dos campos e regras de tributação.
 
-# 6. Conclusão
+# 7. Conclusão
 
 O novo DANFE passa a refletir a composição tributária da Reforma Tributária do Consumo, incorporando informações de IBS, CBS e Imposto Seletivo na identificação dos itens e nos totais da NF-e.
 
