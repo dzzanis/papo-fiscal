@@ -1,6 +1,6 @@
 ---
 author: Papo Fiscal
-pubDatetime: 2026-12-18T07:58:00Z
+pubDatetime: 2026-12-20T10:31:00Z
 title: "Reforma Tributária: novo DANFE em produção em 1º de dezembro de 2026"
 slug: reforma-tributaria-novo-danfe
 featured: false
@@ -14,9 +14,9 @@ tags:
 description: "Veja o que muda no novo DANFE da NF-e com a Reforma Tributária: cClassTrib, IBS, CBS, IS, totais e QR Code."
 ---
 
-A Reforma Tributária do Consumo traz mudanças importantes para a apresentação das informações fiscais nos documentos eletrônicos. Com a **Nota Técnica 2026.010 v1.10**, o DANFE da NF-e (modelo 55) ganha um novo leiaute para apresentar os valores e as informações relacionados ao IBS, à CBS e ao Imposto Seletivo (IS).
+A Reforma Tributária do Consumo traz mudanças importantes para a apresentação das informações fiscais nos documentos eletrônicos. Com a **Nota Técnica 2026.010**, o DANFE da NF-e (modelo 55) ganha um novo leiaute para apresentar os valores e as informações relacionados ao IBS, à CBS e ao Imposto Seletivo (IS).
 
-As alterações afetam principalmente a identificação do emitente, a discriminação dos tributos por item e os totais da operação. A implantação em produção está prevista para **1º de dezembro de 2026**.
+As alterações afetam principalmente a identificação do emitente, a discriminação dos tributos por item e os totais da operação. A implantação em produção está prevista para **1º de dezembro de 2026**. Já a representação do preço comercial final no valor dos produtos e total do documento, já considerando IBS, CBS e IS quando incidentes, deverá ser aplicado quando estes tributos passarem a ser efetivamente praticados na operação e cobrados do adquirente partir de 2027.
 
 A seguir, veja o que muda no documento auxiliar.
 
@@ -145,7 +145,7 @@ A inclusão do `cClassTrib` merece atenção nos sistemas emissores: a classific
 
 # 3. Produtos e serviços: evidenciar o preço comercial com IBS/CBS/IS
 
-Esse ponto foi acrescido pela versão 1.10 da nota técnica, publicada em 07/12/26, e sua implantação em produção deverá ser realizada até 01/2027. A alteração estabelece uma regra transitória para que os valores comerciais impressos no DANFE possam divergir dos valores fiscais existentes no XML, enquanto novos campos para o preço comercial final não sejam criados.
+Esse ponto foi acrescido pela versão 1.10 da nota técnica, publicada em 07/12/26, e sua implantação em produção deverá ser realizada em 2027. A alteração estabelece uma regra transitória para que os valores comerciais impressos no DANFE possam divergir dos valores fiscais existentes no XML, enquanto novos campos para o preço comercial final não sejam criados.
 
 Regras para impressão do valor comercial final no quadro “Dados dos Produtos/Serviços”:
 
@@ -158,7 +158,7 @@ O campo “VALOR TOTAL DA NOTA” deverá representar o preço final efetivament
 
 > Os valores fiscais do XML, como vNF, vProd, vFrete, vDesc e vOutro, não devem ser alterados.
 
-Consta que o frete, seguro, desconto e outras despesas também podem divergir dos respectivos campos fiscais do XML, "_considerando os efeitos do IBS, da CBS e do IS, quando incidentes_". Mas esse ponto fica bem ambiguo, a princípio não gera uma alteração prática, pois esses acrescimos e deduções já são tratados separadamente. O trecho do texto que fala para considerar os efeitos do IBS/CBS/IS sobre esses valores, não descreve nenhuma regra de cálculo para, por exemplo, considerar a parcela do IBS/CBS/IS sobre estes componentes, logo entende-se que o IBS/CBS/IS total do item deva ser somado ao valor total do item.
+Consta que o frete, seguro, desconto e outras despesas também podem divergir dos respectivos campos fiscais do XML, "_considerando os efeitos do IBS, da CBS e do IS, quando incidentes_". Mas esse ponto fica bem ambiguo, a princípio não gera uma alteração prática, pois esses acréscimos e deduções já são tratados separadamente. O trecho do texto que fala para considerar os efeitos do IBS/CBS/IS sobre esses valores, não descreve nenhuma regra de cálculo para, por exemplo, considerar a parcela do IBS/CBS/IS sobre estes componentes. Logo, entende-se que o IBS/CBS/IS total do item deva estar somado no valor total do item.
 
 # 4. Totais da NF-e
 
